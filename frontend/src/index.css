@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ─── Ultra-Premium Design System ─────────────────── */
+:root {
+  /* High-Contrast Palette */
+  --bg-void: #020205;
+  --bg-deep: #05050a;
+  --bg-card: rgba(12, 12, 22, 0.6);
+  --bg-card-hover: rgba(18, 18, 32, 0.8);
+  
+  /* Brand Accents - Vibrant & Neon */
+  --brand-violet: #818cf8;
+  --brand-pink: #ec4899;
+  --brand-gradient: linear-gradient(135deg, var(--brand-violet), var(--brand-pink));
+  
+  /* Success/Warning */
+  --green-glow: #10b981;
+  --red-glow: #f43f5e;
+  
+  /* ─── Button Utility System ─────────────────────── */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--brand-violet);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(129, 140, 248, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(129, 140, 248, 0.5);
+  background: #6366f1;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-light);
+  color: var(--text-dim);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-glass-pro {
+  background: linear-gradient(135deg, var(--brand-violet), var(--brand-pink));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(129, 140, 248, 0.4);
+}
+.btn-glass-pro::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: rotate(45deg);
+  transition: 0.6s;
+}
+.btn-glass-pro:hover::after {
+  left: 100%;
+}
+.btn-glass-pro:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(129, 140, 248, 0.6);
+}
+
+.btn-icon-only {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+/* ────────────────────────────────────────────────── */
+
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-dim: #94a3b8;
+  --text-dark: #334155;
+  
+  --font-sans: 'Manrope', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Borders & Glass */
+  --border-light: rgba(255, 255, 255, 0.05);
+  --border-glow: rgba(129, 140, 248, 0.2);
+  
+  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  
+  --shadow-premium: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Modern Reset ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* ─── Animated Aura Background ─────────────────────── */
+.aura-container {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05), transparent 40%);
+  filter: blur(100px);
+}
+
+.aura-blob {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  background: var(--brand-violet);
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: blob-float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes blob-float {
+  0% { transform: translate(-10%, -10%) scale(1); }
+  100% { transform: translate(10%, 10%) scale(1.2); }
+}
+
+/* ─── Premium Components ───────────────────────────── */
+.premium-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-premium);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-5px);
+  background: var(--bg-card-hover);
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  color: #fff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 100px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -5px rgba(129, 140, 248, 0.4);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px -5px rgba(129, 140, 248, 0.6);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+/* ─── Typography Polish ────────────────────────────── */
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Global Utilities ─────────────────────────────── */
+.text-dim { color: var(--text-dim); }
+.mono { font-family: var(--font-mono); }
+.success { color: var(--green-glow); }
+.danger { color: var(--red-glow); }
+
+#root { position: relative; z-index: 1; }
