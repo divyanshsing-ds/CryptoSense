@@ -38,8 +38,14 @@ const useCryptoStore = create((set, get) => ({
     set((s) => ({ loading: { ...s.loading, portfolio: true }, errors: { ...s.errors, portfolio: null } }));
     try {
       const { data } = await axios.get(`${API}/portfolio/${address}`);
-      // The backend returns { address, tokens, count }
-      set({ portfolio: data.tokens || [] });
+      set({ 
+        portfolio: data.tokens || [],
+        portfolioValue: {
+          totalINR: data.totalINR || 0,
+          totalUSD: data.totalUSD || 0,
+          global: data.global || null,
+        }
+      });
     } catch (err) {
       set((s) => ({ errors: { ...s.errors, portfolio: err.response?.data?.error || "Failed to fetch portfolio" } }));
     } finally {

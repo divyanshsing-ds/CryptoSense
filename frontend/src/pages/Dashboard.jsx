@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import useCryptoStore from "../store/useCryptoStore";
+import LoadingScreen from "./LoadingScreen";
 import "./Dashboard.css";
 
 const Dashboard = () => {
@@ -26,7 +27,8 @@ const Dashboard = () => {
     }
     if (!portfolio) fetchPortfolio(walletAddress);
     if (!portfolioValue) fetchValue(walletAddress);
-    if (!tax) fetchTax(walletAddress);
+    // Always fetch tax if not already loaded (covers page refreshes)
+    if (!tax && !loading.tax) fetchTax(walletAddress);
   }, [walletAddress]);
 
   const formatINR = (val) => {
@@ -94,18 +96,7 @@ const Dashboard = () => {
   };
 
   if (loading.portfolio && !portfolio) {
-    return (
-      <div className="dash-loading-view">
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="loading-gem"
-        >
-          💠
-        </motion.div>
-        <p>Decoding Blockchain Data...</p>
-      </div>
-    );
+    return <LoadingScreen message="Decoding Blockchain Data..." />;
   }
 
   if (errors.portfolio) {
@@ -184,17 +175,24 @@ const Dashboard = () => {
             style={{ border: !isPro ? '1px dashed rgba(129, 140, 248, 0.2)' : '' }}>
             <span className="label">VDA TAX LIABILITY (FIFO)</span>
             <div className="val-group">
-              {isPro ? (
-                <>
-                  <h2 className="val highlight-red">
-                    <AnimatedNumber value={tax?.summary?.taxPayable} formatter={formatINR} />
-                  </h2>
-                  <span className="sub success">Gains: ₹{tax?.summary?.totalProfit?.toLocaleString()}</span>
-                </>
-              ) : (
+              {!isPro ? (
                 <>
                   <h2 className="val" style={{ opacity: 0.4 }}>LOCKED 🔒</h2>
                   <span className="sub">Upgrade for Sec 115BBH Audit</span>
+                </>
+              ) : loading.tax ? (
+                <>
+                  <h2 className="val" style={{ opacity: 0.5, fontSize: '18px' }}>Calculating...</h2>
+                  <span className="sub">Fetching FIFO audit data</span>
+                </>
+              ) : (
+                <>
+                  <h2 className="val highlight-red">
+                    <AnimatedNumber value={tax?.summary?.taxPayable || 0} formatter={formatINR} />
+                  </h2>
+                  <span className="sub success">
+                    Gains: {formatINR(tax?.summary?.totalProfit || 0)}
+                  </span>
                 </>
               )}
             </div>
@@ -307,6 +305,28 @@ const Dashboard = () => {
                 </div>
               )}
             </div>
+            {/* Global Currency Widget */}
+            {portfolioValue?.global?.conversions && (
+              <div className="sidebar-block premium-card">
+                <span className="label">GLOBAL EQUIVALENT</span>
+                <div className="meta-list" style={{ marginTop: '12px' }}>
+                  {[
+                    { code: 'USD', flag: '🇺🇸', symbol: '$'  },
+                    { code: 'EUR', flag: '🇪🇺', symbol: '€'  },
+                    { code: 'GBP', flag: '🇬🇧', symbol: '£'  },
+                    { code: 'AED', flag: '🇦🇪', symbol: 'د.إ' },
+                    { code: 'JPY', flag: '🇯🇵', symbol: '¥'  },
+                  ].map(({ code, flag, symbol }) => (
+                    <div className="meta-item" key={code}>
+                      <span className="m-label">{flag} {code}</span>
+                      <span className="m-val mono">
+                        {symbol}{portfolioValue.global.conversions[code]?.toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.aside>
         </div>
       </main>

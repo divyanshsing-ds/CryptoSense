@@ -118,7 +118,7 @@ export const generateTaxPDF = (address, data) => {
         doc.text(tx.type, cols.type, currY + 6);
         doc.text(tx.symbol, cols.asset, currY + 6);
         doc.text(tx.amount?.toLocaleString() || "0", cols.units, currY + 6);
-        doc.text(`₹${tx.totalValue?.toLocaleString() || 0}`, cols.val, currY + 6, { align: "right", width: 85 });
+        doc.text(`₹${tx.valueINR?.toLocaleString() || 0}`, cols.val, currY + 6, { align: "right", width: 85 });
         
         const gainVal = tx.gain || 0;
         doc.fillColor(gainVal > 0 ? colors.accent : colors.textDim)

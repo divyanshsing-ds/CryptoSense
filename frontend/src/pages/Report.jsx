@@ -2,35 +2,29 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import useCryptoStore from "../store/useCryptoStore";
+import LoadingScreen from "./LoadingScreen";
 import "./Report.css";
 
 const Report = () => {
   const navigate = useNavigate();
   const { walletAddress, tax, isPro, loading, downloadPDF } = useCryptoStore();
+  
+  // 1. All hooks must be at the top level
+  const [sortConfig, setSortConfig] = useState({ key: 'timestamp', direction: 'desc' });
 
   useEffect(() => {
     if (!walletAddress) {
       navigate("/");
       return;
     }
-    // REMOVED: Redirect to paywall. We will show a partial preview instead.
-  }, [walletAddress]);
+  }, [walletAddress, navigate]);
 
+  // 2. Early return for loading state only AFTER hooks
   if (!tax) {
-    return (
-      <div className="rep-loading-view">
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="loading-gem"
-        >
-          📄
-        </motion.div>
-        <p>Generating Institutional Audit...</p>
-      </div>
-    );
+    return <LoadingScreen message="Generating Institutional Audit Report..." />;
   }
 
+  // Helper Functions
   const formatINR = (val) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -39,17 +33,13 @@ const Report = () => {
     }).format(val || 0);
   };
 
-  // Logic for Trading Volume & Asset Breakdown
-  const totalVolume = tax.summary?.totalSellINR || 0;
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.3 } }
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
+  const handleSort = (key) => {
+    if (!isPro) return;
+    let direction = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
   };
 
   const downloadCSV = () => {
@@ -75,15 +65,17 @@ const Report = () => {
     document.body.removeChild(link);
   };
 
-  const [sortConfig, setSortConfig] = useState({ key: 'timestamp', direction: 'desc' });
+  // Pre-calculated values
+  const totalVolume = tax.summary?.totalSellINR || 0;
 
-  const handleSort = (key) => {
-    if (!isPro) return; // Only pro can sort
-    let direction = 'asc';
-    if (sortConfig.key === key && sortConfig.direction === 'asc') {
-      direction = 'desc';
-    }
-    setSortConfig({ key, direction });
+  const container = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.3 } }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
   };
 
   const sortedTransactions = [...(tax.transactions || [])].sort((a, b) => {
@@ -100,7 +92,6 @@ const Report = () => {
     return 0;
   });
 
-  // Basic vs Pro Limit
   const visibleTransactions = isPro ? sortedTransactions : sortedTransactions.slice(0, 3);
 
   return (
@@ -263,7 +254,20 @@ const Report = () => {
                     <p>30% Flat Tax on VDA Gains</p>
                   </div>
                 </li>
-                {/* ... rest of the items ... */}
+                <li className="law-item">
+                  <span className="check" style={{ background: isPro ? 'var(--brand-violet)' : 'rgba(255,255,255,0.1)' }}>{isPro ? '✓' : ''}</span>
+                  <div>
+                    <strong>Section 194S</strong>
+                    <p>1% TDS Compliance Tracking</p>
+                  </div>
+                </li>
+                <li className="law-item">
+                  <span className="check" style={{ background: isPro ? 'var(--brand-violet)' : 'rgba(255,255,255,0.1)' }}>{isPro ? '✓' : ''}</span>
+                  <div>
+                    <strong>FIFO Method</strong>
+                    <p>First-In-First-Out Accounting</p>
+                  </div>
+                </li>
               </ul>
               {isPro ? (
                  <div className="ca-seal">

@@ -11,13 +11,15 @@
 - **Framework**: React 18 (Vite-powered)
 - **State Engine**: Zustand (Atomic & Persistent Store)
 - **Fluid UI**: Framer Motion (Institutional Micro-animations)
-- **Design Core**: Pure Vanilla CSS (Glassmorphic, Modern Design System)
+- **Design Core**: **"Aura Terminal" Design System** (Bloomberg meets Web3)
+- **Premium UX**: High-fidelity skeleton loaders, animated gem logos, glassmorphism.
 
 ### ⚙️ Backend (The Compliance Engine)
 - **Runtime**: Node.js & Express (ESM)
 - **Persistence**: MongoDB & Mongoose (PRO User Status & History)
-- **On-chain Core**: Etherscan V2 API (Deep Transaction Auditing)
-- **Price Engine**: Coinlayer & CryptoCompare (Institutional Market Rates)
+- **On-chain Core**: **Etherscan V2 API** (Multi-chain Multi-vector Auditing)
+- **Alchemy SDK**: Enhanced Metadata & Portfolio Discovery
+- **Price Engine**: **CoinGecko, Coinlayer & CryptoCompare** (Tiered Pricing Resilience)
 - **Report Forge**: PDFKit (Premium Audit Report Generation)
 - **Payments**: Razorpay (Secure Compliance/PRO Gateway)
 
@@ -25,28 +27,40 @@
 
 ## 💎 Key Production Features
 
-### 1. Unified Institutional Audit
-Automatically identifies and cross-references **Normal ETH** and **ERC-20 Token** transfers. Our reconciliation engine builds a unified ledger from the Ethereum mainnet, providing a 360-degree view of your VDA (Virtual Digital Asset) history.
+### 1. Unified Institutional Audit (Etherscan V2)
+Our reconciliation engine now utilizes the **Etherscan V2 API** for ultra-fast, multi-vector auditing. It automatically identifies and cross-references **Normal ETH** and **ERC-20 Token** transfers, building a unified ledger from the Ethereum mainnet for a 360-degree view of your VDA (Virtual Digital Asset) history.
 
-### 2. Legal Compliance Engine (Institutional Fidelity)
+### 2. High-Fidelity Loading Experience
+Featuring the **"Aura Terminal"** design logic:
+- **Animated Gem Logo**: A 3-stop floating gradient SVG (`violet → purple → pink`) with ambient glow rings.
+- **Glassmorphic Skeleton Loaders**: Context-aware shimmer cards for Portfolio, Tax, and Report states.
+- **Indeterminate Progress Navigation**: A thin, high-contrast violet progress bar at the top of every analysis cycle.
+
+### 3. MVP Tax Compliance Engine (Section 115BBH)
 - **Section 115BBH**: Applies the flat 30% tax on all VDA gains with zero loss set-off.
-- **Enterprise-Grade FIFO**: Implements **Holding Stacks** tracking across all acquisition events. The engine dequeues the oldest known entry for every sale to identify the *exact* original cost-basis.
-- **Gas Fee Reconciliation**: 
-    - **Acquisitions**: Total gas used (converted to INR at time-of-TX) is **added** to the asset's acquisition cost.
-    - **Realizations**: Gas fees are **deducted** from realized sale proceeds.
-- **Transaction Hash Grouping**: Individual transfers are grouped by hash to accurately identify **Swaps** and composite reconciliation events (Vouchers).
-- **Audit-Ready Conservatism**: Sells with no matching buy history (transfers in/airdrops) are correctly defaulted to a ₹0 cost-basis for 100% compliant gain realization.
-- **Section 194S**: Automatically tracks 1% TDS liabilities on sell transactions exceeding ₹10,000.
-- **Cost Basis Precision**: Uses granular chronological tracking for accurate gain calculation.
+- **Streamlined Reconciliation**: Direct classification of asset transfers into **Buy/Sell** vectors with real-time INR valuation.
+- **Section 194S**: Automatically tracks 1% TDS liabilities on sales volumes exceeding ₹10,000.
+- **Unified INR Value Mapping**: Restored full visibility of historical pricing in the UI by synchronizing on-chain data with verified accounting keys (`totalBuyINR`, `totalSellINR`, `totalProfit`).
 
-### 3. Institutional FIFO PDF Export
-A professional-grade, CA-ready audit report produced in real-time. 
-- **FIFO Gain Column**: Detailed per-transaction profit reconciliation for every sale.
-- **Emerald/Liability Color Coding**: Visual emphasis on realized gains and tax liabilities.
-- **Audit Fingerprinting**: Every report is anchored to a unique Audit ID for verification.
+### 4. Consolidated Valuation API
+A high-performance "One-Call" architecture (`/api/value/:address`) that:
+- **Discovers** all token balances via Alchemy.
+- **Values** them using institutional market rates.
+- **Aggregates** total USD and INR net worth in a single atomic transaction.
 
-### 4. PRO Persistent Tiers
-Integrated with **Razorpay** to provide a persistent "Professional" tier. Once upgraded, user status is cryptographically mapped to the wallet address in MongoDB, unlocking unrestricted exports and historical deep-scans.
+## 📊 Example Output (Institutional Node)
+
+This is the high-fidelity JSON payload generated during a standard institutional audit cycle:
+
+```json
+{
+  "totalValueINR": "₹2,45,000",
+  "totalValueUSD": "$3,000",
+  "tax": "₹24,000"
+}
+```
+
+👉 **This is the conversion weapon:** Instantly reconcile global blockchain assets into verified India Tax compliance data.
 
 ---
 
@@ -55,27 +69,28 @@ Integrated with **Razorpay** to provide a persistent "Professional" tier. Once u
 ```mermaid
 graph TD
     A[User Wallet Address] -->|Submit| B(React Frontend)
-    B -->|API Request| C[Express Backend]
+    B -->|Unified API Request| C[Express Backend]
     
     subgraph "External Providers"
-    D[Etherscan V2 API]
-    E[Coinlayer Institutional]
-    F[MongoDB persistence]
+    D[Etherscan V2 / Alchemy]
+    E[CoinGecko / Coinlayer]
+    F[MongoDB Storage]
     end
     
-    C -->|Fetch All History| D
-    C -->|Fetch Real-time Rates| E
-    C -->|Verify PRO Tier| F
+    C -->|Fetch Portfolio + History| D
+    C -->|Compute INR/USD Value| E
+    C -->|Verify PRO Status| F
     
-    C -->|Process Rules| G{Tax Engine}
-    G -->|Apply 115BBH| H[Tax Computation]
-    G -->|Apply 194S| I[TDS Reconciliation]
+    C -->|Aura Terminal UI| B
+    C -->|MVP Tax Logic| G{Tax Engine}
+    G -->|30% VDA Tax| H[Liability Report]
+    G -->|1% TDS Mapping| I[TDS Ledger]
     
-    H & I -->|Final Audit JSON| B
-    B -->|User Selection| J{Tier Check}
+    H & I -->|Combined Audit JSON| B
+    B -->|PRO Check| J{Access Wall}
     
-    J -->|Free| K[Limited View + Blurs]
-    J -->|PRO| L[Premium Dashboard + PDF Export]
+    J -->|Free| K[Blurred Values + Preview]
+    J -->|PRO| L[CA-Ready PDF + Full Ledger]
 ```
 
 ---
@@ -88,42 +103,16 @@ graph TD
 - **Terminal Access** (PowerShell or Bash)
 
 ### 2. Environment Configuration
-Create a `.env` file in the `/backend` directory with the following variables:
+Create a `.env` file in the `/backend` directory:
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/cryptosense
+ALCHEMY_API_KEY=your_alchemy_key
 ETHERSCAN_API_KEY=your_etherscan_key_v2
 COINLAYER_API_KEY=your_coinlayer_key
 RAZORPAY_KEY_ID=rzp_test_...
 RAZORPAY_KEY_SECRET=your_secret_...
 ```
-
-### 3. Execution (Backend)
-```bash
-cd backend
-npm install
-node server.js
-```
-
-### 4. Execution (Frontend)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## ⚔️ Feature Matrix
-
-| Capability | Basic (Free) | PRO (Premium) |
-| :--- | :---: | :---: |
-| Real-time Portfolio Scan | ✅ | ✅ |
-| Section 115BBH Computation | 🔒 Blurred | **Full Visibility** |
-| Section 194S TDS Mapping | 🔒 Blurred | **Full Visibility** |
-| Premium PDF Audit Export | ❌ | **One-Click Export** |
-| Historical Transaction Depth | 3 Entries | **Full Ledger** |
-| Persistence | Session Only | **Database Saved** |
 
 ---
 
@@ -132,25 +121,23 @@ npm run dev
 ```text
 cryptosense/
 ├── backend/
-│   ├── models/         # MongoDB User & Payment Schemas
-│   ├── routes/         # API Layer (Tax, Portfolio, Payments)
-│   ├── services/       # Core Logic (PDF, Etherscan V2, Price)
-│   └── server.js       # Entry Point
+│   ├── routes/         # Unified Value, Tax, & Portfolio API
+│   ├── services/       # Etherscan V2, Alchemy, & Price Engine
+│   └── server.js       # Express ESM Entry Point
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/      # Home, Dashboard, Paywall, Report
+│   │   ├── pages/      # Home, Dashboard, LoadingScreen, Report
 │   │   ├── store/      # Zustand Global State persistence
-│   │   └── components/ # Reusable UI Elements
-└── README.md           # This Document
+│   │   └── index.css   # Aura Terminal Global Styles
+└── README.md           # Documentation
 ```
 
 ---
 
 ### 🛡️ Security & Institutional Stability
-- **Universal Rate Limiting**: Implements a mandatory **400ms sequential delimiter** for all Etherscan/On-chain requests, ensuring 100% uptime within public/pro API rate limits (3/sec).
-- **Multi-Provider Pricing Fallback**: Valuation data is dual-verified across **Coinlayer** and **CryptoCompare**. If a primary institutional source is unavailable, the engine automatically pivots to a secondary LOB (Limit Order Book) provider to ensure your portfolio value is never "missing."
-- **Stateless Analysis**: Wallet data is fetched in real-time; we never store your private keys.
-- **Audit IDs**: Every generated PDF contains a verifiable Audit ID linked to the unique FIFO acquisition stack of that session.
+- **Etherscan V2 Migration**: Future-proof auditing using the latest Etherscan multichain endpoints.
+- **Multi-Provider Resilience**: Pricing falls back from **CoinGecko** to **Coinlayer/CryptoCompare** automatically.
+- **Audit Fingerprinting**: Every reconciliation is anchored to a unique Audit ID for verification.
 
 ---
 
